@@ -2,7 +2,7 @@
     "app-id": "org.gabmus.gfeeds",
     "command": "gfeeds",
     "runtime": "org.gnome.Platform",
-    "runtime-version": "46",
+    "runtime-version": "51",
     "sdk": "org.gnome.Sdk",
     "finish-args": [
         "--device=dri",
@@ -10,8 +10,7 @@
         "--socket=fallback-x11",
         "--share=network",
         "--socket=wayland",
-        "--socket=pulseaudio",
-        "--talk-name=org.freedesktop.Flatpak"
+        "--socket=pulseaudio"
     ],
     "cleanup": [
         "/lib/python3.10/site-packages/_pytest",
@@ -21,6 +20,20 @@
 
     ],
     "modules": [
+        {
+            "name": "pybind11",
+            "buildsystem": "cmake",
+            "config-opts": [
+                "-DBUILD_TESTING=false"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://github.com/pybind/pybind11/archive/refs/tags/v3.1.0.tar.gz",
+                    "sha256": "ef712655692a2e9bf7bb7874c022564a45f91d847ddee987e720cd9e28849665"
+                }
+            ]
+        },
         "python-deps.json",
         {
             "name": "python-lxml",
@@ -32,22 +45,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/lxml/lxml/releases/download/lxml-4.9.2/lxml-4.9.2.tar.gz",
-                    "sha256": "d3fe33ffef3637e053cce7aa0bf26ad0943911c808e27962ba1202198e21a212"
-                }
-            ]
-        },
-        {
-            "name": "blueprint-compiler",
-            "buildsystem": "meson",
-            "cleanup": [
-                "*"
-            ],
-            "sources": [
-                {
-                    "type": "archive",
-                    "url": "https://gitlab.gnome.org/jwestman/blueprint-compiler/-/archive/v0.6.0/blueprint-compiler-v0.6.0.tar.gz",
-                    "sha256": "c9e3652b66803c1de6a24b71f4fa4638b32260b4b04b93c2f3d958e1ce2a175e"
+                    "url": "https://github.com/lxml/lxml/archive/refs/tags/lxml-6.2.1.tar.gz",
+                    "sha256": "7c0d87906486a40014ebedb2600eac7fb079ad67e1236b41000f74a58e63598a"
                 }
             ]
         },
@@ -98,48 +97,22 @@
                     ]
                 },
                 {
-                    "name": "pybind11",
-                    "buildsystem": "cmake",
-                    "config-opts": [
-                        "-DBUILD_TESTING=false"
-                    ],
-                    "sources": [
-                        {
-                            "type": "archive",
-                            "url": "https://github.com/pybind/pybind11/archive/refs/tags/v2.10.3.tar.gz",
-                            "sha256": "5d8c4c5dda428d3a944ba3d2a5212cb988c2fae4670d58075a5a49075a6ca315"
-                        }
-                    ]
-                },
-                {
-                    "name": "python-pybind11",
-                    "buildsystem": "simple",
-                    "build-commands": [
-                        "python3 setup.py build",
-                        "python3 setup.py install --prefix=/app --root=/"
-                    ],
-                    "sources": [
-                        {
-                            "type": "archive",
-                            "url": "https://github.com/pybind/pybind11/archive/refs/tags/v2.10.3.tar.gz",
-                            "sha256": "5d8c4c5dda428d3a944ba3d2a5212cb988c2fae4670d58075a5a49075a6ca315"
-                        }
-                    ]
-                },
-                {
                     "name": "pugixml",
                     "buildsystem": "cmake",
                     "sources": [
                         {
                             "type": "git",
                             "url": "https://github.com/zeux/pugixml",
-                            "tag": "v1.13"
+                            "tag": "v1.16"
                         }
                     ]
                 },
                 {
                     "name": "tidy",
                     "buildsystem": "cmake",
+                    "config-opts": [
+                        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+                    ],
                     "sources": [
                         {
                             "type": "git",
@@ -173,8 +146,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://gitlab.gnome.org/World/gfeeds/-/archive/2.2.0/gfeeds-2.2.0.tar.gz",
-                    "sha256": "13a3e99acbb0ee29389673fc0c9f9de69c29b6574acb848103ef0c5653a78b45"
+                    "url": "https://gitlab.gnome.org/World/gfeeds/-/archive/2.2.1/gfeeds-2.2.1.tar.gz",
+                    "sha256": "84d612fe453502eec3e756eb58f5632ef8748ac10cf513eb57c9d0ef064f5a7c"
                 },
                 {
                     "type": "patch",
